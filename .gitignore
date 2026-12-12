@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Data & Large Binary Artifacts (không đẩy ảnh nặng và file model lớn lên Git)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/ood_samples/*
+!data/ood_samples/.gitkeep
+
+artifacts/*.pth
+artifacts/*.pt
+artifacts/*.keras
+artifacts/*.h5
+artifacts/*.onnx
+
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
