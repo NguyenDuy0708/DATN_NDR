@@ -5,16 +5,16 @@
 - **Mục tiêu:** Xây dựng hệ thống hoàn chỉnh từ thu thập/xử lý dữ liệu, huấn luyện & so sánh mô hình Deep Learning đến triển khai REST API (FastAPI), lưu trữ MySQL và giao diện Web (HTML/CSS/JS) hỗ trợ tải ảnh & chụp ảnh qua camera.
 - **Phạm vi nhận diện (10–15 lớp dự kiến):** Rau muống, Rau cải xanh, Rau cải ngọt, Rau ngót, Rau mồng tơi, Rau dền, Rau xà lách, Bắp cải, Súp lơ, Rau cần, Rau đay, Rau diếp cá, Hành lá, Rau húng quế, Rau kinh giới *(có thể điều chỉnh theo dữ liệu thực tế ở Giai đoạn 2)*.
 
-## 2. Kiến trúc & Công nghệ dự kiến
-- **AI / Deep Learning:** Python, PyTorch (hoặc TensorFlow/Keras — chốt ở Giai đoạn 2), OpenCV, Pillow, NumPy, Pandas, Matplotlib, Scikit-learn.
+## 2. Kiến trúc & Công nghệ đã chốt
+- **AI / Deep Learning:** Python 3.11+, **PyTorch** (CUDA hỗ trợ GPU NVIDIA GeForce MX350 2GB VRAM hoặc CPU/Colab), `torchvision`, OpenCV, Pillow, NumPy, Pandas, Matplotlib, Scikit-learn.
 - **Mô hình cần huấn luyện & so sánh:**
   1. Baseline CNN (tự thiết kế làm mô hình đối chứng).
   2. MobileNetV2 hoặc MobileNetV3.
   3. EfficientNetB0.
   4. ResNet50.
-  - Ưu tiên Transfer Learning + Fine-tuning, tối ưu chống Overfitting.
+  - Ưu tiên Transfer Learning + Fine-tuning, tối ưu chống Overfitting và tối ưu `batch_size`/AMP cho VRAM 2GB.
 - **Backend:** Python + FastAPI + Uvicorn.
-- **Database:** MySQL (bảng thông tin các loại rau `vegetables` và bảng lịch sử nhận diện `prediction_history`).
+- **Database:** MySQL (Laragon) — bảng thông tin các loại rau `vegetables` và bảng lịch sử nhận diện `prediction_history`.
 - **Frontend:** HTML5, CSS3, Vanilla JavaScript (Upload file + Camera WebRTC + hiển thị kết quả, độ tin cậy, Top-3, thông tin rau & lịch sử).
 
 ## 3. Cấu trúc thư mục dự án

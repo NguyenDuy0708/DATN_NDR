@@ -1,0 +1,25 @@
+{
+  "total_clean_images": 46,
+  "num_classes_with_data": 10,
+  "min_images_per_class": 0,
+  "max_images_per_class": 6,
+  "width_stats": {
+    "min": 437,
+    "median": 726.5,
+    "max": 791
+  },
+  "height_stats": {
+    "min": 391,
+    "median": 546.0,
+    "max": 809
+  },
+  "aspect_ratio_stats": {
+    "min": 0.706,
+    "median": 1.1608,
+    "max": 1.8721
+  },
+  "charts": [
+    "C:\\Users\\84836\\Documents\\Laptrinh\\DATN_NDR\\artifacts\\eda\\class_distribution.png",
+    "C:\\Users\\84836\\Documents\\Laptrinh\\DATN_NDR\\artifacts\\eda\\image_resolution_distribution.png"
+  ]
+}
