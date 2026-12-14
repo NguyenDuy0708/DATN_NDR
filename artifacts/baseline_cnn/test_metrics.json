@@ -1,0 +1,90 @@
+{
+  "model_label": "baseline_cnn",
+  "split": "test",
+  "num_samples": 9,
+  "num_classes": 10,
+  "accuracy": 0.1111,
+  "precision_macro": 0.0139,
+  "recall_macro": 0.1111,
+  "f1_macro": 0.0247,
+  "precision_weighted": 0.0139,
+  "recall_weighted": 0.1111,
+  "f1_weighted": 0.0247,
+  "avg_inference_ms_per_image": 24.925,
+  "confusion_matrix_path": "artifacts\\baseline_cnn\\confusion_matrix_test.png",
+  "per_class_report": {
+    "rau_muong": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "rau_cai_xanh": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "rau_cai_ngot": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "rau_den": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "bap_cai": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "rau_can": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "rau_day": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "rau_diep_ca": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 1.0
+    },
+    "hanh_la": {
+      "precision": 0.125,
+      "recall": 1.0,
+      "f1-score": 0.2222222222222222,
+      "support": 1.0
+    },
+    "rau_hung_que": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "accuracy": 0.1111111111111111,
+    "macro avg": {
+      "precision": 0.0125,
+      "recall": 0.1,
+      "f1-score": 0.02222222222222222,
+      "support": 9.0
+    },
+    "weighted avg": {
+      "precision": 0.013888888888888888,
+      "recall": 0.1111111111111111,
+      "f1-score": 0.024691358024691357,
+      "support": 9.0
+    }
+  }
+}
