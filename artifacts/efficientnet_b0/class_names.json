@@ -1,0 +1,52 @@
+[
+  {
+    "index": 0,
+    "class_key": "rau_muong",
+    "name_vi": "Rau muống"
+  },
+  {
+    "index": 1,
+    "class_key": "rau_cai_xanh",
+    "name_vi": "Rau cải xanh"
+  },
+  {
+    "index": 2,
+    "class_key": "rau_cai_ngot",
+    "name_vi": "Rau cải ngọt"
+  },
+  {
+    "index": 3,
+    "class_key": "rau_den",
+    "name_vi": "Rau dền"
+  },
+  {
+    "index": 4,
+    "class_key": "bap_cai",
+    "name_vi": "Bắp cải"
+  },
+  {
+    "index": 5,
+    "class_key": "rau_can",
+    "name_vi": "Rau cần"
+  },
+  {
+    "index": 6,
+    "class_key": "rau_day",
+    "name_vi": "Rau đay"
+  },
+  {
+    "index": 7,
+    "class_key": "rau_diep_ca",
+    "name_vi": "Rau diếp cá"
+  },
+  {
+    "index": 8,
+    "class_key": "hanh_la",
+    "name_vi": "Hành lá"
+  },
+  {
+    "index": 9,
+    "class_key": "rau_hung_que",
+    "name_vi": "Rau húng quế"
+  }
+]

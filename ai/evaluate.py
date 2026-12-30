@@ -22,7 +22,7 @@ from torch.utils.data import DataLoader
 
 from ai.configs.dataset_config import CLASS_MAP, DATA_PROCESSED_DIR
 from ai.datasets.pytorch_dataset import VegetableDataset, build_transforms
-from ai.models.baseline_cnn import BaselineCNN
+from ai.models.transfer_models import create_model
 
 
 def plot_confusion_matrix(
@@ -159,15 +159,16 @@ def evaluate_model(
 
 
 def load_model_from_checkpoint(checkpoint_path: Path, device: torch.device) -> tuple[nn.Module, dict]:
-    """Nạp mô hình đã lưu từ file checkpoint .pth."""
+    """Nạp mô hình đã lưu từ file checkpoint .pth (hỗ trợ cả Baseline CNN và Transfer Learning)."""
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
     model_name = checkpoint.get("model_name", "baseline_cnn")
     class_names = checkpoint["class_names"]
 
-    if model_name != "baseline_cnn":
-        raise ValueError(f"Chưa hỗ trợ nạp model_name='{model_name}' trong evaluate.py Giai đoạn 3.")
-
-    model = BaselineCNN(num_classes=len(class_names))
+    model = create_model(
+        model_name=model_name,
+        num_classes=len(class_names),
+        pretrained=False,
+    )
     model.load_state_dict(checkpoint["model_state_dict"])
     model.to(device)
     model.eval()

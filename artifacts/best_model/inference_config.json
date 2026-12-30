@@ -1,0 +1,85 @@
+{
+  "model_name": "efficientnet_b0",
+  "image_size": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "confidence_threshold": 0.65,
+  "min_top1_top2_margin": 0.1,
+  "calibration_basis": "default_safe_threshold_pending_full_dataset_and_ood",
+  "exported_at_utc": "2026-12-29T08:37:37.596372+00:00",
+  "metrics_on_test": {
+    "accuracy": 0.3333,
+    "precision_macro": 0.25,
+    "recall_macro": 0.3333,
+    "f1_macro": 0.2667,
+    "avg_inference_ms": 6.027,
+    "model_size_mb": 15.62,
+    "num_classes": 10,
+    "num_test_samples": 9
+  },
+  "calibration_details": {
+    "recommended_threshold": 0.65,
+    "recommended_min_margin": 0.1,
+    "calibration_basis": "default_safe_threshold_pending_full_dataset_and_ood",
+    "val_samples_checked": 91,
+    "ood_samples_checked": 0,
+    "threshold_sweep": [
+      {
+        "threshold": 0.5,
+        "val_coverage": 0.0,
+        "val_selective_accuracy": 0.0,
+        "ood_rejection_rate": null
+      },
+      {
+        "threshold": 0.55,
+        "val_coverage": 0.0,
+        "val_selective_accuracy": 0.0,
+        "ood_rejection_rate": null
+      },
+      {
+        "threshold": 0.6,
+        "val_coverage": 0.0,
+        "val_selective_accuracy": 0.0,
+        "ood_rejection_rate": null
+      },
+      {
+        "threshold": 0.65,
+        "val_coverage": 0.0,
+        "val_selective_accuracy": 0.0,
+        "ood_rejection_rate": null
+      },
+      {
+        "threshold": 0.7,
+        "val_coverage": 0.0,
+        "val_selective_accuracy": 0.0,
+        "ood_rejection_rate": null
+      },
+      {
+        "threshold": 0.75,
+        "val_coverage": 0.0,
+        "val_selective_accuracy": 0.0,
+        "ood_rejection_rate": null
+      },
+      {
+        "threshold": 0.8,
+        "val_coverage": 0.0,
+        "val_selective_accuracy": 0.0,
+        "ood_rejection_rate": null
+      },
+      {
+        "threshold": 0.85,
+        "val_coverage": 0.0,
+        "val_selective_accuracy": 0.0,
+        "ood_rejection_rate": null
+      }
+    ]
+  }
+}

@@ -16,37 +16,62 @@
   },
   {
     "index": 3,
+    "class_key": "rau_ngot",
+    "name_vi": "Rau ngót"
+  },
+  {
+    "index": 4,
+    "class_key": "rau_mong_toi",
+    "name_vi": "Rau mồng tơi"
+  },
+  {
+    "index": 5,
     "class_key": "rau_den",
     "name_vi": "Rau dền"
   },
   {
-    "index": 4,
+    "index": 6,
+    "class_key": "rau_xa_lach",
+    "name_vi": "Rau xà lách"
+  },
+  {
+    "index": 7,
     "class_key": "bap_cai",
     "name_vi": "Bắp cải"
   },
   {
-    "index": 5,
+    "index": 8,
+    "class_key": "sup_lo",
+    "name_vi": "Súp lơ"
+  },
+  {
+    "index": 9,
     "class_key": "rau_can",
     "name_vi": "Rau cần"
   },
   {
-    "index": 6,
+    "index": 10,
     "class_key": "rau_day",
     "name_vi": "Rau đay"
   },
   {
-    "index": 7,
+    "index": 11,
     "class_key": "rau_diep_ca",
     "name_vi": "Rau diếp cá"
   },
   {
-    "index": 8,
+    "index": 12,
     "class_key": "hanh_la",
     "name_vi": "Hành lá"
   },
   {
-    "index": 9,
+    "index": 13,
     "class_key": "rau_hung_que",
     "name_vi": "Rau húng quế"
+  },
+  {
+    "index": 14,
+    "class_key": "rau_kinh_gioi",
+    "name_vi": "Rau kinh giới"
   }
 ]

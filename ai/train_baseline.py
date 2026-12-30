@@ -37,7 +37,11 @@ def set_seed(seed: int) -> None:
         torch.cuda.manual_seed_all(seed)
 
 
-def plot_learning_curves(history: list[dict[str, float]], output_path: Path) -> None:
+def plot_learning_curves(
+    history: list[dict[str, float]],
+    output_path: Path,
+    title_prefix: str = "Baseline CNN",
+) -> None:
     """Vẽ biểu đồ Loss và Accuracy của Train/Val theo từng epoch."""
     epochs = [int(row["epoch"]) for row in history]
     train_loss = [row["train_loss"] for row in history]
@@ -49,7 +53,7 @@ def plot_learning_curves(history: list[dict[str, float]], output_path: Path) -> 
 
     axes[0].plot(epochs, train_loss, label="Train Loss", marker="o", markersize=3)
     axes[0].plot(epochs, val_loss, label="Val Loss", marker="s", markersize=3)
-    axes[0].set_title("Baseline CNN - Learning Curve (Loss)")
+    axes[0].set_title(f"{title_prefix} - Learning Curve (Loss)")
     axes[0].set_xlabel("Epoch")
     axes[0].set_ylabel("Loss")
     axes[0].legend()
@@ -57,7 +61,7 @@ def plot_learning_curves(history: list[dict[str, float]], output_path: Path) -> 
 
     axes[1].plot(epochs, train_acc, label="Train Accuracy", marker="o", markersize=3)
     axes[1].plot(epochs, val_acc, label="Val Accuracy", marker="s", markersize=3)
-    axes[1].set_title("Baseline CNN - Learning Curve (Accuracy)")
+    axes[1].set_title(f"{title_prefix} - Learning Curve (Accuracy)")
     axes[1].set_xlabel("Epoch")
     axes[1].set_ylabel("Accuracy (%)")
     axes[1].legend()

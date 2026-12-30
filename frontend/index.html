@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhận Diện Các Loại Rau Phổ Biến Tại Việt Nam - Deep Learning</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">DATN AI</span>
+        <div>
+          <h1>Nhận Diện Rau Phổ Biến Tại Việt Nam</h1>
+          <p class="subtitle">Hệ thống phân loại hình ảnh bằng Deep Learning (PyTorch + FastAPI + MySQL)</p>
+        </div>
+      </div>
+      <div id="system-status" class="status-pill status-loading">
+        <span class="status-dot"></span>
+        <span id="status-text">Đang kiểm tra hệ thống...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="workspace-grid">
+      <!-- Cột trái: Nhập ảnh (Upload hoặc Camera) -->
+      <article class="card">
+        <div class="card-header">
+          <h2>1. Chọn hoặc chụp ảnh rau</h2>
+          <div class="tab-group" role="tablist">
+            <button type="button" class="tab-btn active" id="tab-upload" data-mode="upload">Tải ảnh từ máy</button>
+            <button type="button" class="tab-btn" id="tab-camera" data-mode="camera">Chụp bằng Camera</button>
+          </div>
+        </div>
+
+        <!-- Panel Upload -->
+        <div id="panel-upload" class="input-panel">
+          <label for="file-input" id="drop-zone" class="drop-zone">
+            <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.webp,.bmp,image/*" hidden />
+            <div class="drop-zone-content">
+              <div class="drop-icon">📷</div>
+              <p class="drop-title">Kéo thả ảnh vào đây hoặc nhấn để chọn file</p>
+              <p class="drop-hint">Hỗ trợ JPG, JPEG, PNG, WEBP, BMP (tối đa 10 MB)</p>
+            </div>
+          </label>
+        </div>
+
+        <!-- Panel Camera WebRTC -->
+        <div id="panel-camera" class="input-panel hidden">
+          <div class="camera-box">
+            <video id="camera-video" autoplay playsinline muted></video>
+            <canvas id="camera-canvas" hidden></canvas>
+            <p id="camera-placeholder" class="camera-placeholder">Nhấn "Bật Camera" để mở luồng hình ảnh từ thiết bị.</p>
+          </div>
+          <div class="camera-actions">
+            <button type="button" id="btn-start-camera" class="btn btn-secondary">Bật Camera</button>
+            <button type="button" id="btn-capture" class="btn btn-primary" disabled>Chụp ảnh</button>
+            <button type="button" id="btn-stop-camera" class="btn btn-ghost" disabled>Tắt Camera</button>
+          </div>
+        </div>
+
+        <!-- Preview ảnh đã chọn/chụp -->
+        <div id="preview-section" class="preview-section hidden">
+          <div class="preview-header">
+            <span>Ảnh chuẩn bị nhận diện</span>
+            <button type="button" id="btn-clear-image" class="btn-link">Xóa ảnh</button>
+          </div>
+          <div class="preview-frame">
+            <img id="preview-img" src="" alt="Ảnh xem trước" />
+          </div>
+        </div>
+
+        <div id="input-error" class="alert alert-error hidden"></div>
+
+        <div class="predict-footer">
+          <button type="button" id="btn-predict" class="btn btn-primary btn-lg" disabled>
+            <span id="predict-btn-text">Nhận diện loại rau</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Cột phải: Kết quả nhận diện -->
+      <article class="card">
+        <div class="card-header">
+          <h2>2. Kết quả phân tích AI</h2>
+          <span id="inference-meta" class="meta-chip hidden"></span>
+        </div>
+
+        <div id="result-empty" class="empty-state">
+          <p>Hãy tải ảnh lên hoặc chụp ảnh bằng camera, sau đó nhấn <strong>Nhận diện loại rau</strong>.</p>
+          <p class="muted">Hệ thống sẽ trả về tên rau, độ tin cậy, Top-3 dự đoán và thông tin chi tiết từ cơ sở dữ liệu MySQL.</p>
+        </div>
+
+        <div id="result-loading" class="empty-state hidden">
+          <div class="spinner"></div>
+          <p>Đang tiền xử lý ảnh và chạy mô hình Deep Learning...</p>
+        </div>
+
+        <div id="result-content" class="result-content hidden">
+          <div id="result-banner" class="result-banner">
+            <span id="result-badge" class="badge"></span>
+            <h3 id="result-title"></h3>
+            <p id="result-scientific" class="scientific-name"></p>
+            <p id="result-message" class="result-message"></p>
+          </div>
+
+          <div class="confidence-box">
+            <div class="confidence-row">
+              <span>Độ tin cậy mô hình (Top-1)</span>
+              <strong id="confidence-value">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="confidence-bar" class="progress-fill"></div>
+            </div>
+            <p id="threshold-note" class="muted small-note"></p>
+          </div>
+
+          <div class="top3-section">
+            <h4>Top-3 dự đoán gần nhất</h4>
+            <ul id="top3-list" class="top3-list"></ul>
+          </div>
+
+          <div id="vegetable-info" class="veg-info-box hidden">
+            <h4>Thông tin loại rau</h4>
+            <div class="info-grid">
+              <div>
+                <span class="info-label">Nhóm rau:</span>
+                <span id="veg-group"></span>
+              </div>
+              <div>
+                <span class="info-label">Đặc điểm nhận biết:</span>
+                <p id="veg-features"></p>
+              </div>
+              <div>
+                <span class="info-label">Giá trị dinh dưỡng:</span>
+                <p id="veg-nutrition"></p>
+              </div>
+              <div>
+                <span class="info-label">Chế biến phổ biến:</span>
+                <p id="veg-uses"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Lịch sử nhận diện -->
+    <section class="card section-block">
+      <div class="card-header">
+        <h2>3. Lịch sử nhận diện gần đây</h2>
+        <button type="button" id="btn-refresh-history" class="btn btn-secondary btn-sm">Làm mới</button>
+      </div>
+      <div id="history-empty" class="empty-state compact">Chưa có lịch sử nhận diện nào được lưu trong MySQL.</div>
+      <div id="history-grid" class="history-grid"></div>
+    </section>
+
+    <!-- Danh mục 15 loại rau & So sánh mô hình -->
+    <section class="workspace-grid section-block">
+      <article class="card">
+        <div class="card-header">
+          <h2>4. Danh mục rau hỗ trợ (MySQL)</h2>
+          <span id="veg-count-badge" class="meta-chip">0 loại</span>
+        </div>
+        <div id="vegetable-catalog" class="catalog-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>5. So sánh hiệu năng các mô hình AI</h2>
+          <span id="active-model-badge" class="meta-chip">Best Model</span>
+        </div>
+        <div id="model-comparison-box" class="table-wrap">
+          <p class="muted">Đang tải số liệu đánh giá...</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Đồ án Tốt nghiệp (DATN_NDR) — Xây dựng mô hình học sâu hỗ trợ phân biệt các loại rau phổ biến tại Việt Nam.</p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

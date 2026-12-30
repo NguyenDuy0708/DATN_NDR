@@ -1,0 +1,58 @@
+[
+  {
+    "model_name": "efficientnet_b0",
+    "accuracy": 0.3333,
+    "precision_macro": 0.25,
+    "recall_macro": 0.3333,
+    "f1_macro": 0.2667,
+    "f1_weighted": 0.2667,
+    "avg_inference_ms": 6.027,
+    "model_size_mb": 15.62,
+    "num_classes": 10,
+    "num_test_samples": 9,
+    "checkpoint_path": "C:\\Users\\84836\\Documents\\Laptrinh\\DATN_NDR\\artifacts\\efficientnet_b0\\best_model.pth",
+    "class_names_path": "C:\\Users\\84836\\Documents\\Laptrinh\\DATN_NDR\\artifacts\\efficientnet_b0\\class_names.json"
+  },
+  {
+    "model_name": "mobilenet_v2",
+    "accuracy": 0.3333,
+    "precision_macro": 0.2037,
+    "recall_macro": 0.3333,
+    "f1_macro": 0.2407,
+    "f1_weighted": 0.2407,
+    "avg_inference_ms": 6.172,
+    "model_size_mb": 8.79,
+    "num_classes": 10,
+    "num_test_samples": 9,
+    "checkpoint_path": "C:\\Users\\84836\\Documents\\Laptrinh\\DATN_NDR\\artifacts\\mobilenet_v2\\best_model.pth",
+    "class_names_path": "C:\\Users\\84836\\Documents\\Laptrinh\\DATN_NDR\\artifacts\\mobilenet_v2\\class_names.json"
+  },
+  {
+    "model_name": "resnet50",
+    "accuracy": 0.3333,
+    "precision_macro": 0.1204,
+    "recall_macro": 0.3333,
+    "f1_macro": 0.1741,
+    "f1_weighted": 0.1741,
+    "avg_inference_ms": 19.053,
+    "model_size_mb": 90.06,
+    "num_classes": 10,
+    "num_test_samples": 9,
+    "checkpoint_path": "C:\\Users\\84836\\Documents\\Laptrinh\\DATN_NDR\\artifacts\\resnet50\\best_model.pth",
+    "class_names_path": "C:\\Users\\84836\\Documents\\Laptrinh\\DATN_NDR\\artifacts\\resnet50\\class_names.json"
+  },
+  {
+    "model_name": "baseline_cnn",
+    "accuracy": 0.1111,
+    "precision_macro": 0.0139,
+    "recall_macro": 0.1111,
+    "f1_macro": 0.0247,
+    "f1_weighted": 0.0247,
+    "avg_inference_ms": 24.925,
+    "model_size_mb": 4.63,
+    "num_classes": 10,
+    "num_test_samples": 9,
+    "checkpoint_path": "C:\\Users\\84836\\Documents\\Laptrinh\\DATN_NDR\\artifacts\\baseline_cnn\\best_model.pth",
+    "class_names_path": "C:\\Users\\84836\\Documents\\Laptrinh\\DATN_NDR\\artifacts\\baseline_cnn\\class_names.json"
+  }
+]
